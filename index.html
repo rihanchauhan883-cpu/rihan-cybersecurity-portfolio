@@ -251,11 +251,12 @@ body.light-mode .nav-wrap{background:rgba(237,244,245,.9)}
             <p style="margin-top:16px"><a href="https://lnkd.in/p/ginMkSMv" target="_blank" rel="noopener noreferrer">View LinkedIn post ↗</a></p>
           </article>
 
-          <article class="card project-card" data-category="threat" data-search="midnight upload linux incident response webshell log analysis persistence cron ssh exfiltration">
+          <article class="card project-card" data-category="threat" data-search="midnight upload linux incident response webshell php uploads nginx web logs base64 data exfiltration driver signatures gdpr sshd config cron implant callback sudo ssh key persistence">
             <span class="status done">Write-up published</span>
             <h3>SOC Lab — Midnight Upload</h3>
-            <p>Linux web-server compromise investigation covering webshell discovery, web-log analysis, suspicious command execution, data-exposure indicators, SSH configuration, and persistence mechanisms.</p>
-            <div class="tag-row"><span class="tag">Linux forensics</span><span class="tag">Web log analysis</span><span class="tag">Incident response</span><span class="tag">Persistence hunting</span></div>
+            <p>Investigated a freight company's compromised web server after an unrestricted driver-signature upload form and an SSH password login enabled an attacker to gain access. Found a PHP webshell disguised as a thumbnail cache in the uploads folder, then decoded base64 commands in web logs. Identified a 120 KB archive containing 51 driver signatures and assessed the 72-hour GDPR notification decision for the DPO.</p>
+            <p style="margin-top:12px">Traced why SSH password login remained enabled: <code>sshd</code> used the first value it read across its configuration files, so a later “secure” setting did not take effect. Found persistence through a fake cron job, a hidden implant, and a callback address to block. Also identified a newly created sudo user with its own SSH key, added shortly before the attacker logged out; restoring from backup without removing these footholds could have reintroduced the compromise.</p>
+            <div class="tag-row"><span class="tag">Linux forensics</span><span class="tag">PHP webshell</span><span class="tag">Web log analysis</span><span class="tag">Data exposure</span><span class="tag">SSH hardening</span><span class="tag">Persistence hunting</span><span class="tag">Incident response</span></div>
             <div class="project-actions"><a href="proofs/Midnight_Upload_SOC_Lab_Writeup.md">Read full document ↗</a><a href="https://lnkd.in/p/gAfC59sQ" target="_blank" rel="noopener noreferrer">View LinkedIn write-up ↗</a></div>
           </article>
 
