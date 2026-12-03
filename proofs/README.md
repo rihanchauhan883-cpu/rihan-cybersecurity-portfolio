@@ -45,12 +45,6 @@ This index links public evidence for hands-on cybersecurity work. Lab completion
 - **Focus:** Exploring indexed data, fields, and basic SPL investigation workflow.
 - **Still needed:** Completion screenshot, a sanitized SPL query, and what the result showed.
 
-### 6. TryHackMe — PsExecHunt
-- **Status:** Lab completion reported; investigation write-up not yet populated with verified findings.
-- **Focus:** Investigating remote-execution indicators and correlating endpoint telemetry.
-- **Report template:** [Open the PsExecHunt investigation template](psexechunt-investigation-template.md)
-- **Still needed:** Actual observations, evidence table, timeline, and conclusion from your lab session.
-
 ### 7. Home SOC lab architecture
 - **Status:** Lab components and setup described; verify current configuration and data flows before final publication.
 - **Focus:** Endpoint telemetry, Universal Forwarder, Splunk ingestion, and investigation workflow.
