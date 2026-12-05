@@ -61,3 +61,10 @@ This index links public evidence for hands-on cybersecurity work. Lab completion
 - [ ] Link the case study from the portfolio homepage.
 
 These entries record work reported by the portfolio owner; they are not independent verification. Templates are not completed case studies. Add actual screenshots, queries, and findings before describing an item as a fully documented investigation.
+
+### 9. PhantomStealer — Phishing-to-Infostealer Investigation
+- **Status:** Training/lab investigation documented in a case study.
+- **Focus:** Phishing email and MIME analysis, JavaScript dropper triage, Wireshark DNS/HTTP analysis, CyberChef payload reconstruction, VirusTotal infrastructure review, IOCs, and MITRE ATT&CK mapping.
+- **Report:** [Open the PhantomStealer investigation summary](PhantomStealer_Investigation_Report.md)
+- **Public proof:** https://www.linkedin.com/posts/rihan-chauhan-376a85394_phantomstealer-ugcPost-7534876544121425920-yW9g/
+- **Evidence boundary:** Payload download and stealer indicators were observed in the lab capture; actual data exfiltration, persistence, and impact to other hosts were not confirmed.
