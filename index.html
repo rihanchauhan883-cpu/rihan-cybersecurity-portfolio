@@ -1,338 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1220" />
-  <meta name="description" content="Cybersecurity portfolio of an aspiring SOC Analyst focused on blue-team labs, SIEM, threat intelligence, and digital forensics." />
-  <title>Rihan Chauhan | Cybersecurity Portfolio</title>
-  <style>
-    :root {
-      --bg: #08111f;
-      --panel: #101d2d;
-      --panel-2: #142438;
-      --text: #edf5f7;
-      --muted: #a6b8c5;
-      --teal: #5ce1c2;
-      --teal-dark: #1c9e8a;
-      --border: rgba(157, 190, 203, .18);
-      --amber: #f5c36a;
-      --blue: #8bb9ff;
-      --radius: 18px;
-      --max: 1120px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 80% 0%, rgba(29, 131, 123, .15), transparent 38rem),
-        radial-gradient(ellipse at 0% 25%, rgba(55, 102, 157, .12), transparent 35rem),
-        var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-    }
-    a { color: var(--teal); text-decoration: none; }
-    a:hover { color: #a1f4e3; }
-    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
-    .nav-wrap {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(8, 17, 31, .88); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 11px; color: var(--text); font-weight: 750; letter-spacing: -.02em; }
-    .brand-mark {
-      display: grid; place-items: center; width: 38px; height: 38px;
-      border: 1px solid rgba(92, 225, 194, .4); border-radius: 12px;
-      color: var(--teal); background: rgba(92, 225, 194, .08); font-size: 18px;
-    }
-    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
-    .nav-links a { color: var(--muted); font-size: .91rem; }
-    .nav-links a:hover { color: var(--teal); }
-    .menu-toggle { display: none; background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; }
-    .hero { padding: 92px 0 72px; }
-    .eyebrow { color: var(--teal); font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    .hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 55px; align-items: center; }
-    h1 { font-size: clamp(2.7rem, 6vw, 5.3rem); line-height: 1.02; letter-spacing: -.055em; margin: 16px 0 22px; }
-    h1 span { color: var(--teal); }
-    .lead { max-width: 680px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 17px; border-radius: 12px; border: 1px solid var(--border); font-weight: 750; }
-    .btn-primary { background: var(--teal); color: #06221e; border-color: var(--teal); }
-    .btn-primary:hover { background: #a1f4e3; color: #06221e; }
-    .btn-secondary { color: var(--text); background: rgba(255,255,255,.025); }
-    .status-card { border: 1px solid var(--border); border-radius: 22px; padding: 25px; background: linear-gradient(145deg, rgba(20,36,56,.96), rgba(12,24,39,.96)); box-shadow: 0 25px 75px rgba(0,0,0,.2); }
-    .terminal-top { display: flex; align-items: center; gap: 7px; padding-bottom: 18px; border-bottom: 1px solid var(--border); color: var(--muted); font: .8rem ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff7676; }
-    .dot:nth-child(2) { background: var(--amber); } .dot:nth-child(3) { background: var(--teal); }
-    .terminal-body { padding-top: 16px; font: .9rem/1.9 ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .terminal-body .prompt { color: var(--teal); }
-    .terminal-body .comment { color: #8399a9; }
-    .terminal-body .value { color: #c9dafa; }
-    section { padding: 64px 0; }
-    .section-head { max-width: 720px; margin-bottom: 28px; }
-    h2 { font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.04em; line-height: 1.15; margin: 10px 0 13px; }
-    .section-desc { color: var(--muted); margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .card { padding: 22px; border: 1px solid var(--border); border-radius: var(--radius); background: rgba(16,29,45,.78); }
-    .card h3 { margin: 10px 0 8px; font-size: 1.1rem; line-height: 1.35; }
-    .card p { color: var(--muted); margin: 0; font-size: .95rem; }
-    .icon-box { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 13px; color: var(--teal); background: rgba(92,225,194,.09); border: 1px solid rgba(92,225,194,.16); font-size: 1.15rem; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
-    .tag { padding: 5px 9px; border: 1px solid var(--border); border-radius: 999px; color: #c8d8e1; font-size: .76rem; }
-    .status { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 5px 9px; font-size: .73rem; font-weight: 800; letter-spacing: .02em; }
-    .status.done { color: #a8f2df; background: rgba(92,225,194,.1); }
-    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
-    .skill-line { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
-    .skill-line:last-child { border-bottom: 0; }
-    .skill-line span:first-child { color: var(--text); }
-    .skill-line span:last-child { color: var(--muted); font-size: .85rem; text-align: right; }
-    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 24px; border: 1px solid rgba(92,225,194,.25); border-radius: 22px; padding: clamp(24px, 5vw, 42px); background: linear-gradient(135deg, rgba(92,225,194,.08), rgba(16,29,45,.85) 50%); }
-    .contact-box p { color: var(--muted); max-width: 600px; margin-bottom: 0; }
-    footer { border-top: 1px solid var(--border); padding: 25px 0; color: var(--muted); font-size: .86rem; }
-    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .small-note { color: var(--muted); font-size: .83rem; margin-top: 18px; }
-    .project-tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}.project-tools input{flex:1 1 220px;padding:11px;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:var(--text);font:inherit}.filter-btn,.text-btn{border:1px solid var(--border);border-radius:999px;padding:9px 13px;color:var(--muted);background:transparent;cursor:pointer}.filter-btn.active,.filter-btn:hover{background:var(--teal);color:#06221e}.project-card{transition:transform .2s,border-color .2s}.project-card:hover{transform:translateY(-4px);border-color:var(--teal)}.project-card[hidden]{display:none}.project-actions{display:flex;gap:14px;align-items:center;margin-top:16px}.text-btn{border:0;color:var(--teal);font-weight:700}.empty-state{display:none;color:var(--muted);padding:18px;border:1px dashed var(--border);border-radius:14px}.scroll-progress{position:fixed;z-index:20;top:0;left:0;height:3px;width:0;background:var(--teal)}.back-top{position:fixed;right:20px;bottom:20px;z-index:15;display:none;border:0;border-radius:50%;width:44px;height:44px;background:var(--teal);cursor:pointer}.back-top.visible{display:block}.modal-backdrop{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:20px;background:#000b}.modal-backdrop.open{display:grid}.modal{width:min(600px,100%);padding:25px;border:1px solid var(--border);border-radius:18px;background:var(--panel)}.modal button{float:right;background:transparent;color:var(--text);border:1px solid var(--border);padding:7px 10px;border-radius:8px;cursor:pointer}
-
-    @media (max-width: 850px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
-      .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-      .nav-links { gap: 12px; }
-    }
-    @media (max-width: 620px) {
-      .container { width: min(var(--max), calc(100% - 28px)); }
-      .hero { padding: 65px 0 45px; }
-      section { padding: 45px 0; }
-      .grid, .skills-grid { grid-template-columns: 1fr; }
-      nav { min-height: 65px; flex-wrap: wrap; padding: 12px 0; }
-      .menu-toggle { display: block; }
-      .nav-links { display: none; width: 100%; padding: 8px 0 4px; }
-      .nav-links.open { display: flex; }
-      .nav-links a { width: calc(50% - 10px); }
-      .contact-box { align-items: flex-start; flex-direction: column; }
-    }
-  .theme-toggle{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 12px;cursor:pointer}
-body.light-mode{--bg:#edf4f5;--panel:#fff;--panel-2:#f4f8f8;--text:#102331;--muted:#526b78;--border:rgba(16,45,58,.16);background:var(--bg)}
-body.light-mode .nav-wrap{background:rgba(237,244,245,.9)}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}.reveal.is-visible{opacity:1;transform:translateY(0)}
-.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}.stat-card{padding:18px;border:1px solid var(--border);border-radius:15px;background:rgba(16,29,45,.58)}
-.stat-number{display:block;color:var(--teal);font-size:1.8rem;font-weight:850;line-height:1.2}.stat-label{color:var(--muted);font-size:.84rem}
-.focus-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:.88rem}.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(92,225,194,0)}100%{box-shadow:0 0 0 0 rgba(92,225,194,0)}}
-.project-card{display:flex;flex-direction:column}.project-card .project-actions{margin-top:auto;padding-top:16px;flex-wrap:wrap}.project-card[hidden]{display:none!important}.filter-count{align-self:center;color:var(--muted);font-size:.82rem;margin-left:auto}
-@media(max-width:620px){.stats-grid{grid-template-columns:1fr 1fr}.filter-count{width:100%;margin-left:0}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111c">
+<meta name="description" content="Rihan Chauhan — cybersecurity portfolio featuring SOC investigations, threat hunting, SIEM detection, network analysis and digital forensics.">
+<title>Rihan Chauhan | Blue Team & SOC Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07111c;--surface:#0d1b29;--surface2:#102334;--line:#203747;--text:#edf5f7;--muted:#9aafbd;--teal:#62e6c4;--blue:#8ebcff;--gold:#f2c879;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 78% 0%,#123b3b55,transparent 34rem),radial-gradient(ellipse at 0% 28%,#18385a44,transparent 34rem),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.7}a{color:var(--teal);text-decoration:none}a:hover{color:#b1ffe9}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.mono,.eyebrow,.index,.terminal,.tag{font-family:"DM Mono",monospace}.topbar{position:sticky;top:0;z-index:20;background:#07111ce8;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;color:var(--text);letter-spacing:-.04em}.brand b{color:var(--teal)}.navlinks{display:flex;gap:25px}.navlinks a{font-size:.88rem;color:var(--muted)}.navlinks a:hover{color:var(--teal)}.navlinks a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:4px}.menu{display:none;background:transparent;color:var(--text);border:1px solid var(--line);padding:8px 12px;border-radius:9px}.hero{padding:100px 0 80px}.hero-grid{display:grid;grid-template-columns:1.35fr .75fr;gap:64px;align-items:center}.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:500}.availability{display:inline-flex;align-items:center;gap:9px;border:1px solid #285349;background:#0b2827;padding:6px 11px;border-radius:999px;color:#b5eadd;font-size:.75rem;margin-bottom:24px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px #62e6c422}h1{font-size:clamp(3rem,7vw,5.7rem);letter-spacing:-.075em;line-height:.99;margin:0 0 25px}h1 span{color:var(--teal)}.intro{max-width:690px;color:var(--muted);font-size:1.1rem}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.pill{border:1px solid var(--line);padding:6px 10px;border-radius:8px;color:#c1d1da;font-size:.78rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid var(--line);border-radius:10px;font-weight:800;font-size:.88rem}.primary{background:var(--teal);color:#06221d;border-color:var(--teal)}.primary:hover{background:#a7f6e2;color:#06221d}.secondary{color:var(--text);background:#ffffff05}.terminal-card{background:linear-gradient(145deg,#102738,#0a1724);border:1px solid #294555;border-radius:18px;padding:22px;box-shadow:0 28px 80px #0005}.terminal-head{display:flex;gap:7px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px;color:var(--muted);font: .76rem "DM Mono",monospace}.dot{width:8px;height:8px;border-radius:50%;background:#fa7777}.dot:nth-child(2){background:var(--gold)}.dot:nth-child(3){background:var(--teal)}.terminal{font-size:.82rem;line-height:2.05;padding-top:13px;color:#c9d8e1}.terminal .prompt{color:var(--teal)}.terminal .dim{color:#7892a2}.terminal .value{color:var(--blue)}.terminal .good{color:var(--teal)}section{padding:76px 0;border-top:1px solid #20374777}.section-head{max-width:720px;margin-bottom:32px}.index{color:var(--teal);font-size:.75rem}h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.055em;line-height:1.15;margin:9px 0 14px}.sub{color:var(--muted);margin:0}.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px}.about-copy{color:var(--muted);font-size:1rem}.principles{display:grid;gap:12px}.principle{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#0d1b29aa}.principle strong{display:block;font-size:.92rem}.principle span{color:var(--muted);font-size:.83rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.project{display:flex;flex-direction:column;min-height:300px;padding:23px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(150deg,#102234dd,#0b1926dd);transition:transform .2s,border-color .2s}.project:hover{transform:translateY(-4px);border-color:#4bbda5}.project-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.project-type{font: .7rem "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--teal)}.project h3{font-size:1.16rem;line-height:1.35;letter-spacing:-.025em;margin:16px 0 10px}.project p{color:var(--muted);font-size:.9rem;margin:0}.tags{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}.tag{font-size:.68rem;color:#c5d5de;border:1px solid #29404e;border-radius:6px;padding:4px 7px}.project-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:12px;font-size:.83rem;font-weight:700}.project-links a{display:inline-flex;gap:5px}.featured{border-color:#356c65;background:linear-gradient(145deg,#12302f,#0d1b29 72%)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.filter{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);padding:8px 13px;cursor:pointer;font: .75rem "DM Mono",monospace}.filter.active,.filter:hover{background:var(--teal);color:#06221d;border-color:var(--teal)}.project[hidden]{display:none}.toolkit{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.tool{padding:20px;border:1px solid var(--line);border-radius:14px;background:#0d1b29a8}.tool h3{font-size:1rem;margin:0 0 12px}.tool p{margin:0;color:var(--muted);font-size:.87rem}.tool .tags{margin-bottom:0}.milestone{display:grid;grid-template-columns:100px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}.milestone:last-child{border:0}.milestone .year{font: .78rem "DM Mono",monospace;color:var(--teal);padding-top:4px}.milestone h3{margin:0 0 5px;font-size:1rem}.milestone p{margin:0;color:var(--muted);font-size:.88rem}.contact{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:34px;border:1px solid #356c65;border-radius:17px;background:linear-gradient(120deg,#12302f99,#0d1b29)}.contact p{color:var(--muted);max-width:590px;margin-bottom:0}.contact-links{display:flex;gap:10px;flex-wrap:wrap}.contact-links .btn{white-space:nowrap}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.8rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.note{color:#8299a7;font-size:.75rem;margin-top:14px}.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.reveal.show{opacity:1;transform:none}
+@media(max-width:850px){.hero-grid,.about-grid{grid-template-columns:1fr;gap:30px}.hero{padding:75px 0 60px}.terminal-card{max-width:600px}.contact{align-items:flex-start;flex-direction:column}}
+@media(max-width:620px){.wrap{width:calc(100% - 30px)}nav{height:64px}.menu{display:block}.navlinks{display:none;width:100%;padding:12px 0 17px;flex-wrap:wrap;gap:15px}.navlinks.open{display:flex}.topbar nav{height:auto;flex-wrap:wrap;padding:10px 0}.navlinks a{width:calc(50% - 10px)}.grid,.toolkit{grid-template-columns:1fr}.hero{padding:58px 0 48px}section{padding:55px 0}.project{min-height:0}.milestone{grid-template-columns:72px 1fr;gap:10px}.contact{padding:23px}.intro{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.project{transition:none}}
+</style>
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="nav-wrap">
-    <nav class="container" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Portfolio home">
-        <span class="brand-mark">⌘</span><span>Rihan Chauhan<span style="color:var(--teal)">.sec</span></span>
-      </a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">☼ Theme</button><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu ☰</button>
-      <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </div>
-
-  <main>
-    <header class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Aspiring SOC Analyst · Blue Team</div>
-          <h1>Investigate.<br><span>Detect.</span> Defend.</h1>
-          <p class="lead">I’m building practical cybersecurity skills through hands-on labs and small security projects, with a focus on log analysis, threat intelligence, network investigations, and digital forensics.</p>
-          <div class="focus-strip"><span class="pulse-dot"></span><span>Current learning focus:</span><strong id="focusText" style="color:var(--text)">SOC Level 2 · Threat hunting</strong></div>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-secondary" href="#contact">Contact me</a>
-          </div>
-        </div>
-        <aside class="status-card" aria-label="Current focus">
-          <div class="terminal-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:8px">analyst-notes.txt</span></div>
-          <div class="terminal-body">
-            <div><span class="prompt">$</span> whoami</div>
-            <div class="value">aspiring_soc_analyst</div>
-            <br />
-            <div><span class="prompt">focus:</span></div>
-            <div>├─ SIEM &amp; log analysis</div>
-            <div>├─ Network investigations</div>
-            <div>├─ Threat intelligence</div>
-            <div>└─ Digital forensics</div>
-            <br />
-            <div class="comment"># learn by investigating, not just watching</div>
-          </div>
-        </aside>
-      </div>
-    </header>
-
-    <section id="about">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">01 / About</div>
-          <h2>Learning cybersecurity by doing the work.</h2>
-          <p class="section-desc">My goal is to grow into a SOC Analyst role by practicing investigations, learning how to interpret evidence, and documenting what I discover. I value repeatable methods, careful analysis, and being honest about what I know—and what I still need to practice.</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-label="Portfolio snapshot" style="padding-top:0"><div class="container stats-grid"><div class="stat-card"><span class="stat-number" data-count="projects">0</span><span class="stat-label">Documented projects</span></div><div class="stat-card"><span class="stat-number" data-count="skills">0</span><span class="stat-label">Skill areas explored</span></div><div class="stat-card"><span class="stat-number" data-count="categories">0</span><span class="stat-label">Project categories</span></div></div></section>
-    <section id="skills">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">02 / Technical toolkit</div>
-          <h2>Skills I’m building</h2>
-          <p class="section-desc">Core cybersecurity tools and technical skill areas.</p>
-        </div>
-        <div class="skills-grid">
-          <article class="card">
-            <h3>Security monitoring &amp; SIEM</h3>
-            <div class="skill-line"><span>Splunk and SPL</span></div>
-            <div class="skill-line"><span>Log analysis and field extraction</span></div>
-            <div class="skill-line"><span>SIEM dashboards, reports and alerts</span></div>
-            <div class="skill-line"><span>Security event investigation</span></div>
-          </article>
-          <article class="card">
-            <h3>Network analysis</h3>
-            <div class="skill-line"><span>Wireshark and PCAP analysis</span></div>
-            <div class="skill-line"><span>tcpdump and tshark</span></div>
-            <div class="skill-line"><span>DNS, UDP, TLS and SNI</span></div>
-            <div class="skill-line"><span>Network traffic and C2 analysis</span></div>
-          </article>
-          <article class="card">
-            <h3>Threat intelligence &amp; detection</h3>
-            <div class="skill-line"><span>VirusTotal</span></div>
-            <div class="skill-line"><span>MITRE ATT&amp;CK</span></div>
-            <div class="skill-line"><span>YARA</span></div>
-            <div class="skill-line"><span>MISP</span></div>
-          </article>
-          <article class="card">
-            <h3>Host analysis &amp; forensics</h3>
-            <div class="skill-line"><span>Windows event logs and Sysmon</span></div>
-            <div class="skill-line"><span>Linux process and network analysis</span></div>
-            <div class="skill-line"><span>Digital forensics</span></div>
-            <div class="skill-line"><span>Email and file analysis</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">03 / Projects &amp; lab work</div>
-          <h2>Work worth exploring</h2>
-          <p class="section-desc">Selected hands-on work with public evidence. More case studies will be added when documented.</p>
-        </div>
-        <div class="project-tools"><input id="projectSearch" type="search" placeholder="Search projects or tools…" aria-label="Search projects"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="siem">SIEM</button><button class="filter-btn" data-filter="network">Network</button><button class="filter-btn" data-filter="threat">Threat hunting</button><span class="filter-count" id="filterCount" aria-live="polite"></span></div>
-        <div class="empty-state" id="emptyProjects">No projects match your search. Try another keyword or category.</div>
-        <div class="grid" id="projectGrid">
-          <article class="card project-card" data-category="threat" data-search="volt typhoon threat hunt splunk powershell wmi mitre attack"><span class="status done">Write-up published</span><h3>TryHackMe — Volt Typhoon Threat Hunt</h3><p>Threat-hunting investigation covering account activity, WMI discovery, PowerShell, credential access, data staging, and defence evasion.</p><div class="tag-row"><span class="tag">Splunk</span><span class="tag">Threat hunting</span><span class="tag">MITRE ATT&amp;CK</span></div><div class="project-actions"><a href="proofs/tryhackme-volt-typhoon-threat-hunt.md">Read case study ↗</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7530527920914890753/" target="_blank" rel="noopener noreferrer">View LinkedIn proof ↗</a><button class="text-btn" data-details type="button">Quick view</button></div></article>
-
-          <article class="card project-card" data-category="network" data-search="pcap wireshark network traffic analysis forensics">
-            <span class="status done">Lab practice completed</span>
-            <h3>PCAP Files Analysis</h3>
-            <p>Shared a network-traffic analysis write-up focused on investigating packet-capture evidence. Use the LinkedIn post as the public proof of this work.</p>
-            <div class="tag-row"><span class="tag">Wireshark</span><span class="tag">PCAP</span><span class="tag">Network forensics</span></div>
-            <p style="margin-top:16px"><a href="https://lnkd.in/p/g5cATAYT" target="_blank" rel="noopener noreferrer">View LinkedIn post ↗</a></p>
-          </article>
-
-
-          <article class="card project-card" data-category="threat" data-search="midnight upload linux incident response webshell php uploads nginx web logs base64 data exfiltration driver signatures gdpr sshd config cron implant callback sudo ssh key persistence">
-            <span class="status done">Write-up published</span>
-            <h3>SOC Lab — Midnight Upload</h3>
-            <p>Investigated a freight company's compromised web server after an unrestricted driver-signature upload form and an SSH password login enabled an attacker to gain access. Found a PHP webshell disguised as a thumbnail cache in the uploads folder, then decoded base64 commands in web logs. Identified a 120 KB archive containing 51 driver signatures and assessed the 72-hour GDPR notification decision for the DPO.</p>
-            <p style="margin-top:12px">Traced why SSH password login remained enabled: <code>sshd</code> used the first value it read across its configuration files, so a later “secure” setting did not take effect. Found persistence through a fake cron job, a hidden implant, and a callback address to block. Also identified a newly created sudo user with its own SSH key, added shortly before the attacker logged out; restoring from backup without removing these footholds could have reintroduced the compromise.</p>
-            <div class="tag-row"><span class="tag">Linux forensics</span><span class="tag">PHP webshell</span><span class="tag">Web log analysis</span><span class="tag">Data exposure</span><span class="tag">SSH hardening</span><span class="tag">Persistence hunting</span><span class="tag">Incident response</span></div>
-            <div class="project-actions"><a href="proofs/Midnight_Upload_SOC_Lab_Writeup.md">Read full document ↗</a><a href="https://lnkd.in/p/gAfC59sQ" target="_blank" rel="noopener noreferrer">View LinkedIn write-up ↗</a></div>
-          </article>
-
-          <article class="card project-card" data-category="threat" data-search="apiwizards breach incident investigation linux prod-web-003 persistence ssh suid bash bind shell exfiltration firewall">
-            <span class="status done">Investigation report published</span>
-            <h3>APIWizards — Linux Breach Investigation</h3>
-            <p>Incident investigation of the compromised prod-web-003 host, examining attacker access, multiple persistence mechanisms, firewall changes, host discovery, and data exfiltration indicators.</p>
-            <div class="tag-row"><span class="tag">Linux forensics</span><span class="tag">Incident response</span><span class="tag">Persistence analysis</span><span class="tag">MITRE ATT&amp;CK</span></div>
-            <div class="project-actions"><a href="proofs/APIWizards_Breach_Investigation_Report.pdf" target="_blank" rel="noopener noreferrer">View investigation report (PDF) ↗</a></div>
-          </article>
-
-          <article class="card project-card" data-category="threat" data-search="phantomstealer infostealer phishing email javascript dropper wireshark cyberchef virustotal ioc malware analysis credential theft">
-            <span class="status done">Investigation report documented</span>
-            <h3>PhantomStealer — Phishing-to-Infostealer Investigation</h3>
-            <p>Analysed a training phishing email and packet capture, traced a disguised RAR/JavaScript dropper, reconstructed a PhantomStealer PE payload, reviewed network infrastructure and IOCs, and mapped the activity to MITRE ATT&amp;CK. The report distinguishes confirmed activity from unverified exfiltration and persistence.</p>
-            <div class="tag-row"><span class="tag">Email analysis</span><span class="tag">Wireshark</span><span class="tag">CyberChef</span><span class="tag">VirusTotal</span><span class="tag">MITRE ATT&amp;CK</span></div>
-            <div class="project-actions"><a href="proofs/PhantomStealer_Investigation_Report.md">Read investigation summary ↗</a><a href="https://www.linkedin.com/posts/rihan-chauhan-376a85394_phantomstealer-ugcPost-7534876544121425920-yW9g/" target="_blank" rel="noopener noreferrer">View LinkedIn post ↗</a></div>
-          </article>
-
-          <article class="card project-card" data-category="siem" data-search="atomic red team splunk detections mitre attack windows">
-            <span class="status done">Evidence published</span>
-            <h3>Atomic Red Team — Splunk Detections</h3>
-            <p>Documented four ATT&amp;CK-aligned tests in a Windows-to-Splunk lab: system information discovery, scheduled task creation, registry run-key persistence, and local account creation. Includes execution, detection, event-log, and cleanup evidence.</p>
-            <div class="tag-row"><span class="tag">Atomic Red Team</span><span class="tag">Splunk</span><span class="tag">MITRE ATT&amp;CK</span></div>
-            <p style="margin-top:16px"><a href="proofs/Atomic_Red_Team_Splunk_Detection_Evidence.pdf" target="_blank" rel="noopener noreferrer">View detection evidence (PDF) ↗</a></p>
-          </article>
-
-
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="contact-box">
-          <div>
-            <div class="eyebrow">05 / Contact</div>
-            <h2>Let’s connect.</h2>
-            <p>I’m working toward an entry-level SOC / blue-team opportunity and welcome feedback, collaboration, and conversations about practical security investigations.</p>
-            <p class="small-note">Email: rihanchauhan883@gmail.com · Location: India</p>
-          </div>
-          <div class="hero-actions" style="margin-top:0">
-            <a class="btn btn-primary" href="mailto:rihanchauhan883@gmail.com">Email me ↗</a>
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/rihan-chauhan-376a85394/">LinkedIn</a>
-            <a class="btn btn-secondary" href="https://github.com/rihanchauhan883-cpu">GitHub</a>
-            <a class="btn btn-secondary" href="https://tryhackme.com/p/ashcleoz">TryHackMe</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true"><div class="modal"><button id="modalClose" type="button" aria-label="Close">✕</button><h2>Volt Typhoon — investigation snapshot</h2><p>Lab-based threat hunt examining suspicious account activity, WMI discovery, encoded PowerShell, credential-access indicators, data staging, archive creation, and cleanup.</p><p><b>Tools:</b> Splunk, CyberChef, MITRE ATT&amp;CK.</p><a href="proofs/tryhackme-volt-typhoon-threat-hunt.md">Open full case study ↗</a><p class="small-note">Training-lab investigation, not professional incident-response experience.</p></div></div><button class="back-top" id="backTop" aria-label="Back to top">↑</button>
-  <footer>
-    <div class="container footer-row">
-      <span>© <span id="year"></span> Rihan Chauhan. Built for continuous learning.</span>
-      <span>Curiosity · Evidence · Continuous improvement</span>
-    </div>
-  </footer>
-  <script>
-    const toggle = document.getElementById('menuToggle');
-    const links = document.getElementById('navLinks');
-    toggle.addEventListener('click', () => {
-      const open = links.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      links.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const cards=[...document.querySelectorAll('.project-card')], search=document.getElementById('projectSearch'); let filter='all';
-    const filterCount=document.getElementById('filterCount');
-    function applyFilters(){let n=0;cards.forEach(c=>{const categoryOk=filter==='all'||c.dataset.category===filter;const text=(c.dataset.search||c.innerText).toLowerCase();const searchOk=!search.value||text.includes(search.value.toLowerCase());const ok=categoryOk&&searchOk;c.hidden=!ok;if(ok)n++;});document.getElementById('emptyProjects').style.display=n?'none':'block';if(filterCount)filterCount.textContent=n+' of '+cards.length+' projects';}
-    search.addEventListener('input',applyFilters);document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter-btn').forEach(x=>x.classList.toggle('active',x===b));applyFilters();}));applyFilters();
-    const modal=document.getElementById('projectModal');document.addEventListener('click',e=>{if(e.target.closest('[data-details]'))modal.classList.add('open');});document.getElementById('modalClose').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
-    const revealTargets=document.querySelectorAll('section,.hero-grid,.project-card,.skills-grid .card');revealTargets.forEach(el=>el.classList.add('reveal'));
-    if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12});revealTargets.forEach(el=>observer.observe(el));}else{revealTargets.forEach(el=>el.classList.add('is-visible'));}
-    const stats={projects:cards.length,skills:document.querySelectorAll('#skills .skills-grid .card').length,categories:new Set(cards.map(c=>c.dataset.category).filter(Boolean)).size};
-    if('IntersectionObserver' in window){const statObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target,target=stats[el.dataset.count]||0;let value=0;const step=Math.max(1,Math.ceil(target/25));const timer=setInterval(()=>{value=Math.min(target,value+step);el.textContent=value;if(value>=target)clearInterval(timer);},35);statObserver.unobserve(el);}}),{threshold:.5});document.querySelectorAll('[data-count]').forEach(el=>statObserver.observe(el));}
-    const themeButton=document.getElementById('themeToggle');if(themeButton){if(localStorage.getItem('portfolio-theme')==='light')document.body.classList.add('light-mode');const updateThemeLabel=()=>themeButton.textContent=document.body.classList.contains('light-mode')?'☾ Dark':'☼ Light';updateThemeLabel();themeButton.addEventListener('click',()=>{document.body.classList.toggle('light-mode');localStorage.setItem('portfolio-theme',document.body.classList.contains('light-mode')?'light':'dark');updateThemeLabel();});}
-    const focusItems=['SOC Level 2 · Threat hunting','SIEM · Splunk investigations','Host analysis · Windows & Linux','Network traffic · PCAP analysis'];let focusIndex=0;setInterval(()=>{const node=document.getElementById('focusText');if(node){focusIndex=(focusIndex+1)%focusItems.length;node.textContent=focusItems[focusIndex];}},4200);
-    const navSections=[...document.querySelectorAll('main section[id]')],navAnchors=[...document.querySelectorAll('.nav-links a')];if('IntersectionObserver' in window){const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navAnchors.forEach(a=>a.style.color=a.getAttribute('href')==='#'+entry.target.id?'var(--teal)':'var(--muted)');}),{rootMargin:'-35% 0px -55% 0px'});navSections.forEach(s=>navObserver.observe(s));}
-    const bar=document.getElementById('scrollProgress'),topBtn=document.getElementById('backTop');window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max?scrollY/max*100:0)+'%';topBtn.classList.toggle('visible',scrollY>500);},{passive:true});topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
-  </script>
-</body>
-</html>
+<div class="topbar"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home">RIHAN CHAUHAN<span><b>.sec</b></span></a><button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">Menu ☰</button><div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#work">Investigations</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div></nav></div>
+<main>
+<header class="hero" id="home"><div class="wrap hero-grid"><div><div class="availability"><span class="pulse"></span> BLUE TEAM · SOC ANALYST PATH</div><div class="eyebrow">Cybersecurity portfolio / 2026</div><h1>Think like an<br>analyst. <span>Hunt</span><br>with evidence.</h1><p class="intro">I’m Rihan Chauhan, a cybersecurity student focused on blue-team operations. I investigate suspicious activity, work with security telemetry, and turn technical findings into clear, evidence-led write-ups.</p><div class="hero-meta"><span class="pill">SOC & SIEM</span><span class="pill">Threat hunting</span><span class="pill">Network analysis</span><span class="pill">Digital forensics</span></div><div class="actions"><a class="btn primary" href="#work">Explore investigations ↗</a><a class="btn secondary" href="https://www.linkedin.com/in/rihan-chauhan-376a85394/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div></div><aside class="terminal-card"><div class="terminal-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:7px">analyst_profile.sh</span></div><div class="terminal"><div><span class="prompt">$</span> whoami</div><div class="value">rihan_chauhan</div><div><span class="prompt">$</span> mission --current</div><div class="good">build practical blue-team capability</div><br><div class="dim">[ areas_of_focus ]</div><div>├─ SIEM investigation</div><div>├─ Endpoint & log analysis</div><div>├─ Threat intelligence</div><div>└─ Network forensics</div><br><div class="dim">[ operating_principle ]</div><div class="good">evidence over assumptions_</div></div></aside></div></header>
+<section id="about"><div class="wrap"><div class="section-head"><div class="index">01 / THE PERSON BEHIND THE WORK</div><h2>Curiosity is the starting point.<br>Evidence is the standard.</h2></div><div class="about-grid"><div class="about-copy"><p>I’m pursuing a BCA (Hons.) in Cybersecurity at Lovely Professional University, with a clear career direction toward SOC and blue-team security operations.</p><p>My learning is built around practical investigation: reviewing logs, analysing packet captures, understanding attacker behaviour, identifying indicators, and documenting what the available evidence can—and cannot—prove.</p><p>I care about being precise. A useful investigation is not just a list of tools; it explains the question, the evidence examined, the conclusion, and the limitations.</p></div><div class="principles"><div class="principle"><strong>Evidence-led thinking</strong><span>Separate observed facts from assumptions and unverified impact.</span></div><div class="principle"><strong>Explain the investigation</strong><span>Make findings understandable, reproducible, and useful.</span></div><div class="principle"><strong>Continuous improvement</strong><span>Build skills through labs, review, and documented practice.</span></div></div></div></div></section>
+<section id="work"><div class="wrap"><div class="section-head"><div class="index">02 / SELECTED INVESTIGATIONS</div><h2>Proof of work, not just a list of tools.</h2><p class="sub">A selection of lab-based investigations and technical work. Open the reports to explore the evidence and methodology.</p></div><div class="filters" role="group" aria-label="Filter investigations"><button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="threat">Threat hunting</button><button class="filter" data-filter="forensics">Forensics & IR</button><button class="filter" data-filter="siem">SIEM & detection</button><button class="filter" data-filter="network">Network</button></div><div class="grid" id="projects">
+<article class="project featured" data-type="threat forensics" data-search="phantomstealer phishing infostealer malware wireshark cyberchef virustotal"><div class="project-top"><span class="project-type">Featured case study · 01</span><span class="tag">Malware investigation</span></div><h3>PhantomStealer — Phishing-to-Infostealer Investigation</h3><p>Traced a training phishing email through a disguised RAR/JavaScript dropper, reconstructed a PhantomStealer PE payload, reviewed network infrastructure and IOCs, and mapped observed behaviour to MITRE ATT&CK. The report clearly separates confirmed activity from unverified exfiltration and persistence.</p><div class="tags"><span class="tag">Email analysis</span><span class="tag">Wireshark</span><span class="tag">CyberChef</span><span class="tag">VirusTotal</span><span class="tag">MITRE ATT&CK</span></div><div class="project-links"><a href="proofs/PhantomStealer_Investigation_Report.md">Read investigation ↗</a><a href="https://www.linkedin.com/posts/rihan-chauhan-376a85394_phantomstealer-ugcPost-7534876544121425920-yW9g/" target="_blank" rel="noopener noreferrer">LinkedIn proof ↗</a></div></article>
+<article class="project" data-type="forensics" data-search="apiwizards linux breach incident response persistence ssh firewall exfiltration"><div class="project-top"><span class="project-type">Case study · 02</span><span class="tag">Incident investigation</span></div><h3>APIWizards — Linux Breach Investigation</h3><p>Investigated the compromised prod-web-003 host, examining attacker access, persistence mechanisms, firewall changes, host discovery, and data-exfiltration indicators.</p><div class="tags"><span class="tag">Linux forensics</span><span class="tag">Incident response</span><span class="tag">Persistence</span><span class="tag">MITRE ATT&CK</span></div><div class="project-links"><a href="proofs/APIWizards_Breach_Investigation_Report.pdf" target="_blank" rel="noopener noreferrer">Read investigation report (PDF) ↗</a></div></article>
+<article class="project" data-type="forensics" data-search="midnight upload soc lab webshell php nginx logs base64 ssh persistence data exposure"><div class="project-top"><span class="project-type">Case study · 03</span><span class="tag">Linux investigation</span></div><h3>SOC Lab — Midnight Upload</h3><p>Investigated a compromised web server, identified a PHP webshell disguised in uploads, decoded commands from web logs, traced persistence mechanisms, and assessed the exposed data and recovery considerations.</p><div class="tags"><span class="tag">Linux forensics</span><span class="tag">Web logs</span><span class="tag">Webshell</span><span class="tag">Persistence hunting</span><span class="tag">Incident response</span></div><div class="project-links"><a href="proofs/Midnight_Upload_SOC_Lab_Writeup.md">Read full write-up ↗</a><a href="https://lnkd.in/p/gAfC59sQ" target="_blank" rel="noopener noreferrer">LinkedIn proof ↗</a></div></article>
+<article class="project" data-type="threat" data-search="volt typhoon threat hunt splunk powershell wmi mitre attack"><div class="project-top"><span class="project-type">Threat hunt · 04</span><span class="tag">Adversary behaviour</span></div><h3>TryHackMe — Volt Typhoon Threat Hunt</h3><p>Lab-based hunt covering suspicious account activity, WMI discovery, PowerShell, credential-access indicators, data staging, lateral movement, and defence evasion.</p><div class="tags"><span class="tag">Splunk</span><span class="tag">Threat hunting</span><span class="tag">MITRE ATT&CK</span><span class="tag">CyberChef</span></div><div class="project-links"><a href="proofs/tryhackme-volt-typhoon-threat-hunt.md">Read case study ↗</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7530527920914890753/" target="_blank" rel="noopener noreferrer">LinkedIn proof ↗</a></div></article>
+<article class="project" data-type="siem" data-search="atomic red team splunk detections windows mitre attack scheduled task registry run key"><div class="project-top"><span class="project-type">Detection work · 05</span><span class="tag">Detection validation</span></div><h3>Atomic Red Team — Splunk Detections</h3><p>Documented four ATT&CK-aligned Windows tests: system information discovery, scheduled task creation, registry run-key persistence, and local account creation. Includes execution, detection, event-log, and cleanup evidence.</p><div class="tags"><span class="tag">Atomic Red Team</span><span class="tag">Splunk</span><span class="tag">Windows logs</span><span class="tag">MITRE ATT&CK</span></div><div class="project-links"><a href="proofs/Atomic_Red_Team_Splunk_Detection_Evidence.pdf" target="_blank" rel="noopener noreferrer">View detection evidence (PDF) ↗</a></div></article>
+<article class="project" data-type="network" data-search="pcap wireshark network traffic packet capture analysis"><div class="project-top"><span class="project-type">Network analysis · 06</span><span class="tag">Packet analysis</span></div><h3>PCAP Files Analysis</h3><p>Network-traffic analysis practice focused on investigating packet-capture evidence and understanding communications from a defensive perspective.</p><div class="tags"><span class="tag">Wireshark</span><span class="tag">PCAP</span><span class="tag">Network forensics</span></div><div class="project-links"><a href="https://lnkd.in/p/g5cATAYT" target="_blank" rel="noopener noreferrer">View LinkedIn write-up ↗</a></div></article>
+</div><p class="note">These are training, lab, and learning projects—not claims of paid incident-response experience. Findings are limited to the evidence described in each report.</p></div></section>
+<section id="toolkit"><div class="wrap"><div class="section-head"><div class="index">03 / TECHNICAL TOOLKIT</div><h2>Tools and skills I work with.</h2><p class="sub">A focused view of technical areas relevant to security monitoring and investigation.</p></div><div class="toolkit"><article class="tool"><h3>01 — SIEM & security monitoring</h3><p>Splunk, SPL, event investigation, field extraction, dashboards, reports, alert analysis, log correlation.</p><div class="tags"><span class="tag">Splunk</span><span class="tag">SPL</span><span class="tag">Sysmon</span></div></article><article class="tool"><h3>02 — Network analysis</h3><p>Packet capture analysis, protocol inspection, DNS and TLS investigation, traffic triage, network indicators.</p><div class="tags"><span class="tag">Wireshark</span><span class="tag">tcpdump</span><span class="tag">tshark</span></div></article><article class="tool"><h3>03 — Threat intelligence & detection</h3><p>IOC research, adversary behaviour mapping, detection logic, rule-based file analysis, threat-intelligence platforms.</p><div class="tags"><span class="tag">MITRE ATT&CK</span><span class="tag">YARA</span><span class="tag">MISP</span><span class="tag">VirusTotal</span></div></article><article class="tool"><h3>04 — Endpoint & digital forensics</h3><p>Windows event logs, Linux process and network analysis, host artefacts, persistence investigation, email and file analysis.</p><div class="tags"><span class="tag">Windows</span><span class="tag">Linux</span><span class="tag">Sysmon</span><span class="tag">CyberChef</span></div></article></div></div></section>
+<section id="journey"><div class="wrap"><div class="section-head"><div class="index">04 / EDUCATION & RECOGNITION</div><h2>The journey so far.</h2></div><div class="milestone"><div class="year">2027</div><div><h3>BCA (Hons.) — Cybersecurity</h3><p>Lovely Professional University · Expected graduation 2027.</p></div></div><div class="milestone"><div class="year">2026</div><div><h3>1st Place — RCS CTF 2026</h3><p>Team ScriptJackers · National-level CTF hosted at Lovely Professional University, 30–31 January 2026.</p></div></div><div class="milestone"><div class="year">Ongoing</div><div><h3>SOC & blue-team development</h3><p>Hands-on work across SIEM, Windows and Linux investigation, threat intelligence, network analysis, and digital forensics.</p></div></div></div></section>
+<section id="contact"><div class="wrap"><div class="contact"><div><div class="index">05 / LET’S CONNECT</div><h2>Good security starts with good questions.</h2><p>I’m building toward an entry-level SOC / blue-team opportunity. I welcome conversations about security investigations, practical learning, collaboration, and feedback on my work.</p><p class="note">Based in India · Open to connecting with cybersecurity professionals and teams.</p></div><div class="contact-links"><a class="btn primary" href="mailto:rihanchauhan883@gmail.com">Email me ↗</a><a class="btn secondary" href="https://www.linkedin.com/in/rihan-chauhan-376a85394/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn secondary" href="https://github.com/rihanchauhan883-cpu" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="btn secondary" href="https://tryhackme.com/p/ashcleoz" target="_blank" rel="noopener noreferrer">TryHackMe ↗</a></div></div></div></section>
+</main><footer><div class="wrap foot"><span>© <span id="year"></span> Rihan Chauhan · Personal cybersecurity portfolio</span><span class="mono">Curiosity / Evidence / Improvement</span></div></footer>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));document.getElementById('year').textContent=new Date().getFullYear();
+const cards=[...document.querySelectorAll('.project')];document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===button));const filter=button.dataset.filter;cards.forEach(card=>{card.hidden=filter!=='all'&&!card.dataset.type.split(' ').includes(filter)})}));
+const targets=document.querySelectorAll('section,.project,.terminal-card');if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.08});targets.forEach(el=>{el.classList.add('reveal');observer.observe(el)})}
+</script>
+</body></html>
